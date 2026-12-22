@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller //register the class as the Spring MVC controller
 public class HomeController {
@@ -36,7 +36,7 @@ public class HomeController {
     @GetMapping("/categories/new") //tells Spring to execute this method when you visit that URL.
     public String newCategory(Model model) { //new Category() creates an empty category object for the form.
         model.addAttribute("category", new Category());
-        model.addAttribute("category type", //CategoryType.values()); CategoryType.values() gets all available enum values: INCOME and EXPENSE.
+        model.addAttribute("categoryTypes", CategoryType.values()); //CategoryType.values() gets all available enum values: INCOME and EXPENSE.
         return "categories/new"; //return "categories/new" tells Thymeleaf to render the template at templates/categories/new.html.
     }
 
